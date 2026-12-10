@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碰碰贴是什么_NFC碰碰贴怎么用_碰碰贴智能标签应用场景</title>
+<meta name="description" content="碰碰贴是什么？一种基于NFC近场通信的智能标签贴，手机轻碰即触发指定功能。本文详解碰碰贴原理、使用方法、选购要点与智能家居、店铺营销等应用场景。">
+<meta name="keywords" content="碰碰贴是什么,碰碰贴,NFC碰碰贴,智能标签,碰碰贴怎么用">
+<meta name="author" content="碰碰贴智联">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231b5e8c'/><circle cx='50' cy='50' r='20' fill='%23f2b134'/></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "碰碰贴",
+  "alternateName": "NFC碰碰贴",
+  "description": "碰碰贴是一种基于NFC近场通信技术的智能标签贴，手机轻碰即可触发预设功能，广泛用于智能家居、门店营销与日常提醒。",
+  "slogan": "轻轻一碰，生活即通",
+  "url": "https://www.pengpengtie.example",
+  "logo": "https://www.pengpengtie.example/logo.png",
+  "sameAs": ["https://weibo.com/pengpengtie"]
+}
+</script>
+<style>
+:root{
+  --brand:#1b5e8c;
+  --brand-dark:#123f60;
+  --brand-light:#2f86c2;
+  --accent:#f2b134;
+  --accent-soft:#fdf3dc;
+  --ink:#1f2a33;
+  --muted:#5e6f7b;
+  --line:#dbe4ea;
+  --bg:#eef4f8;
+  --card:#ffffff;
+  --ok:#2e9e6b;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(27,94,140,.10);
+  --shadow-lg:0 14px 40px rgba(27,94,140,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3{line-height:1.3;font-weight:700}
+h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin-bottom:.6em}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem);margin-bottom:.4em}
+p{margin-bottom:1em}
+.container{width:min(1160px,92vw);margin:0 auto}
+.section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head p{color:var(--muted);margin-bottom:0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.14em;font-weight:700;
+  color:var(--brand);background:var(--accent-soft);border-radius:999px;
+  padding:.28em 1em;margin-bottom:.9em;text-transform:uppercase;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.45em;justify-content:center;
+  background:var(--brand);color:#fff;padding:.78em 1.7em;border-radius:999px;
+  font-weight:600;font-size:.95rem;transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+  box-shadow:0 4px 14px rgba(27,94,140,.28);
+}
+.btn:hover,.btn:focus-visible{background:var(--brand-light);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 22px rgba(27,94,140,.34)}
+.btn-ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand);box-shadow:none}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--brand);color:#fff}
+.btn-accent{background:var(--accent);color:#3b2a00;box-shadow:0 4px 14px rgba(242,177,52,.4)}
+.btn-accent:hover,.btn-accent:focus-visible{background:#e5a21c;color:#3b2a00}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(238,244,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1.2rem;padding:.7rem 0;min-height:64px}
+.logo{
+  font-size:1.35rem;font-weight:800;color:var(--brand);letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.logo:hover{text-decoration:none;color:var(--brand-dark)}
+.logo-dot{
+  width:30px;height:30px;border-radius:9px;background:var(--brand);
+  display:grid;place-items:center;color:var(--accent);font-size:.85rem;font-weight:900;
+}
+.main-nav{margin-left:auto}
+.nav-list{display:flex;gap:.25rem;list-style:none;align-items:center}
+.nav-list a{
+  display:block;padding:.5em .9em;border-radius:999px;font-size:.94rem;font-weight:500;
+  color:var(--ink);transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.nav-cta{margin-left:.6rem}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);margin-left:auto;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0f3350 0%,#1b5e8c 52%,#2f86c2 100%);
+  color:#fff;padding:clamp(3rem,7vw,5.6rem) 0 clamp(3.4rem,8vw,6rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:44vw;height:44vw;max-width:560px;max-height:560px;
+  border-radius:50%;border:2px dashed rgba(255,255,255,.18);pointer-events:none;
+}
+.hero-grid{display:grid;gap:clamp(1.8rem,4vw,3.4rem);grid-template-columns:1.15fr .85fr;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.3rem);letter-spacing:-.01em;margin-bottom:.55em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{font-size:clamp(1rem,1.5vw,1.15rem);color:#dceaf5;max-width:36em;margin-bottom:1.6em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
+.hero-actions .btn-ghost{border-color:rgba(255,255,255,.65);color:#fff}
+.hero-actions .btn-ghost:hover{background:#fff;color:var(--brand)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;list-style:none;max-width:460px}
+.hero-stats li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:.8rem .9rem}
+.hero-stats b{display:block;font-size:clamp(1.2rem,2.4vw,1.55rem);color:var(--accent);line-height:1.2}
+.hero-stats span{font-size:.8rem;color:#cfe2ef}
+.hero-card{
+  background:rgba(255,255,255,.97);color:var(--ink);border-radius:22px;
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow-lg);position:relative;
+}
+.hero-card h2{font-size:1.05rem;color:var(--brand);margin-bottom:.8rem}
+.tap-demo{
+  border:2px dashed var(--line);border-radius:14px;padding:1rem;text-align:center;background:#f7fbfd;
+}
+.tap-demo svg{width:64px;height:64px;margin:0 auto .5rem;display:block}
+.tap-demo p{font-size:.84rem;color:var(--muted);margin:0}
+.tap-demo strong{color:var(--brand)}
+.tap-btn{
+  margin-top:.85rem;width:100%;padding:.7em;border-radius:12px;background:var(--accent);color:#3b2a00;font-weight:700;transition:.2s;
+}
+.tap-btn:hover{background:#e5a21c;transform:translateY(-1px)}
+.tap-status{margin-top:.6rem;font-size:.82rem;color:var(--ok);min-height:1.4em;font-weight:600}
+
+/* ===== Cards / grids ===== */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.5vw,2rem)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.2rem,2.4vw,1.8rem);box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#b9d2e3}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--brand);
+  display:grid;place-items:center;font-weight:800;font-size:1.1rem;margin-bottom:.9rem;
+}
+.card p:last-child{margin-bottom:0}
+.card p{color:var(--muted);font-size:.95rem}
+.card-white h3{color:var(--brand-dark)}
+
+/* principle */
+.principle{background:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;list-style:none;counter-reset:step;margin-top:1.6rem}
+.flow li{
+  position:relative;background:var(--bg);border-radius:var(--radius);padding:1.1rem 1rem 1.1rem;
+  border:1px solid var(--line);
+}
+.flow li::before{
+  counter-increment:step;content:counter(step);
+  width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-bottom:.6rem;
+}
+.flow b{display:block;color:var(--brand-dark);font-size:.98rem;margin-bottom:.2rem}
+.flow span{font-size:.85rem;color:var(--muted)}
+
+/* ===== Scenarios with filter ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.chip{
+  padding:.5em 1.1em;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+  font-size:.88rem;font-weight:600;color:var(--muted);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(27,94,140,.3)}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.scene-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+  display:flex;flex-direction:column;
+}
+.scene-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.scene-card figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#cfe0ec}
+.scene-card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.scene-card:hover figure img{transform:scale(1.06)}
+.scene-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.scene-body h3{color:var(--brand-dark);font-size:1.05rem}
+.scene-body p{font-size:.9rem;color:var(--muted);flex:1;margin-bottom:.9rem}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand);background:var(--accent-soft);padding:.2em .8em;border-radius:999px;align-self:flex-start}
+.scene-card.hidden{display:none}
+.empty-hint{display:none;color:var(--muted);font-size:.95rem;padding:1rem 0}
+.empty-hint.show{display:block}
+
+/* ===== How to use ===== */
+.howto{background:#fff}
+.steps{list-style:none;display:grid;gap:1rem;counter-reset:hs}
+.steps li{
+  display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+}
+.steps li::before{
+  counter-increment:hs;content:counter(hs);width:38px;height:38px;border-radius:12px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;
+}
+.steps h3{margin-bottom:.2rem;color:var(--brand-dark)}
+.steps p{margin:0;color:var(--muted);font-size:.94rem}
+.howto-side{background:linear-gradient(160deg,#123f60,#1b5e8c);color:#fff;border-radius:22px;padding:1.8rem;align-self:start}
+.howto-side h3{color:#fff;font-size:1.15rem}
+.howto-side p{color:#d5e6f2;font-size:.94rem}
+.howto-side ul{list-style:none;margin:1rem 0 0}
+.howto-side li{padding:.55rem 0 .55rem 1.6rem;position:relative;font-size:.92rem;color:#e8f2fa;border-bottom:1px dashed rgba(255,255,255,.16)}
+.howto-side li:last-child{border-bottom:none}
+.howto-side li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+/* ===== Article / news ===== */
+.article-list{list-style:none;display:grid;gap:1rem}
+.article-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.4rem;box-shadow:var(--shadow);transition:.25s;
+}
+.article-item:hover{border-color:#b9d2e3;transform:translateY(-3px)}
+.article-item h3{font-size:1.05rem}
+.article-item h3 a{color:var(--brand-dark)}
+.article-meta{font-size:.78rem;color:var(--muted);display:flex;gap:1rem;margin-bottom:.5rem;flex-wrap:wrap}
+.article-item p{font-size:.92rem;color:var(--muted);margin-bottom:.8rem}
+.article-actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.35em;font-size:.82rem;font-weight:600;
+  padding:.38em .95em;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);
+  transition:.2s;background:#fff;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#8a5e00}
+.mini-btn.saved{background:#e6f4ec;border-color:var(--ok);color:var(--ok)}
+
+/* ===== FAQ ===== */
+.faq{background:#fff}
+.faq-list{display:grid;gap:.8rem;max-width:880px}
+.faq-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.faq-q{
+  width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--brand-dark);transition:background .2s;
+}
+.faq-q:hover{background:#e4eef6}
+.faq-q .plus{font-size:1.3rem;color:var(--brand);transition:transform .25s;line-height:1}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0;font-size:.92rem;color:var(--muted)}
+
+/* ===== CTA band ===== */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 60%,var(--brand-light));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{color:#d8e9f4;margin-bottom:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1;min-width:170px;padding:.75em 1.1em;border-radius:999px;border:none;
+  font-size:.92rem;font-family:inherit;color:var(--ink);
+}
+.cta-form input:focus{outline:3px solid var(--accent)}
+
+/* ===== Footer ===== */
+.site-footer{background:#0f2b40;color:#a9c4d6;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+.site-footer .logo{color:#fff;margin-bottom:.7rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin-bottom:.9rem;letter-spacing:.03em}
+.site-footer p{font-size:.88rem;line-height:1.9;margin-bottom:0}
+.footer-links{list-style:none;display:grid;gap:.45rem}
+.footer-links a{color:#a9c4d6;font-size:.88rem}
+.footer-links a:hover{color:var(--accent);text-decoration:none}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#7fa0b6;
+}
+.share-row{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.share-row button{
+  font-size:.8rem;padding:.4em .9em;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#d8e9f4;
+  transition:.2s;
+}
+.share-row button:hover{background:rgba(255,255,255,.12);border-color:var(--accent);color:var(--accent)}
+
+/* ===== Toast / modal / back-to-top ===== */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.7em 1.5em;border-radius:999px;
+  font-size:.88rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:1.2rem;display:grid;place-items:center;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:150;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand-light);transform:translateY(-3px)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,43,64,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:300;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:var(--card);border-radius:20px;max-width:460px;width:100%;padding:1.8rem;
+  box-shadow:var(--shadow-lg);position:relative;max-height:88vh;overflow:auto;
+}
+.modal h3{color:var(--brand-dark);padding-right:2rem}
+.modal p{font-size:.92rem;color:var(--muted)}
+.modal-close{
+  position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;
+  background:var(--bg);font-size:1.1rem;color:var(--muted);display:grid;place-items:center;
+}
+.modal-close:hover{background:var(--accent-soft);color:var(--brand)}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}
+.modal-tags span{font-size:.78rem;background:var(--accent-soft);color:var(--brand);padding:.25em .8em;border-radius:999px;font-weight:600}
+
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{max-width:520px}
+  .grid-3,.scene-grid{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-toggle{display:flex}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    padding:.8rem 4vw 1.2rem;margin:0;
+  }
+  .main-nav.open{display:block}
+  .nav-list{flex-direction:column;align-items:stretch;gap:.15rem}
+  .nav-list a{padding:.75em 1em}
+  .nav-cta{margin:.6rem 0 0}
+  .nav-cta .btn{width:100%}
+  .header-inner{flex-wrap:wrap;position:relative}
+  .grid-3,.grid-2,.scene-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .footer-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .article-actions{gap:.45rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="碰碰贴首页">
+      <span class="logo-dot" aria-hidden="true">碰</span>碰碰贴
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#what">什么是碰碰贴</a></li>
+        <li><a href="#principle">工作原理</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#howto">使用指南</a></li>
+        <li><a href="#insight">资讯解读</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li class="nav-cta"><a href="#contact" class="btn">获取方案</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">NFC 智能标签 · 生活轻交互</span>
+        <h1 id="heroTitle">碰碰贴是什么？<br>一枚<em>手机轻碰即响应</em>的智能标签贴</h1>
+        <p class="hero-lead">碰碰贴是一种内置 NFC 芯片的薄型标签贴，贴在墙面、桌面、设备或门牌上，手机靠近即可自动触发预设动作——打开网页、连接 Wi-Fi、播放音乐、提交表单或记录时间。无需配对、无需扫码，把复杂操作压缩成一次自然的“碰一碰”。</p>
+        <div class="hero-actions">
+          <a href="#what" class="btn">了解核心定义</a>
+          <a href="#scenes" class="btn btn-ghost">查看应用场景</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>3 秒</b><span>完成一次触发</span></li>
+          <li><b>8 类</b><span>常见生活场景</span></li>
+          <li><b>0 耗电</b><span>标签无需电池</span></li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="碰碰贴交互演示">
+        <h2>轻碰演示</h2>
+        <div class="tap-demo">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="18" y="4" width="28" height="56" rx="7" fill="#1b5e8c"/>
+            <rect x="22" y="9" width="20" height="42" rx="3" fill="#eef4f8"/>
+            <circle cx="32" cy="55" r="2.6" fill="#f2b134"/>
+            <circle cx="32" cy="30" r="9" fill="none" stroke="#f2b134" stroke-width="2.4" stroke-dasharray="4 4"/>
+            <circle cx="32" cy="30" r="3.4" fill="#f2b134"/>
+          </svg>
+          <p>手机靠近标签 <strong>2～4 厘米</strong><br>系统自动弹出预设动作</p>
+          <button class="tap-btn" id="tapBtn" type="button">模拟碰一碰</button>
+          <p class="tap-status" id="tapStatus" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WHAT -->
+  <section class="section" id="what" aria-labelledby="whatTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心定义</span>
+        <h2 id="whatTitle">碰碰贴是什么：从标签到入口</h2>
+        <p>它既是实体贴纸，也是一个数字入口。理解碰碰贴，关键在“标签载体 + 动作指令”这两层。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card card-white">
+          <div class="ico" aria-hidden="true">1</div>
+          <h3>物理形态：一枚薄贴</h3>
+          <p>碰碰贴通常为圆片或方片结构，厚度不足两毫米，背面带胶可直接粘贴。表面可印刷图案、二维码、门牌号或品牌标识，既能当装饰，也能承担指示功能，耐折耐贴，可长期使用。</p>
+        </article>
+        <article class="card card-white">
+          <div class="ico" aria-hidden="true">2</div>
+          <h3>技术内核：NFC 芯片</h3>
+          <p>内部封装的 NFC 芯片属于被动式近场通信元件，本身不带电池，靠手机靠近时产生的电磁场取电。因此碰碰贴无需充电、无需维护，只要标签未损坏，就可以反复被读取。</p>
+        </article>
+        <article class="card card-white">
+          <div class="ico" aria-hidden="true">3</div>
+          <h3>价值所在：动作快捷方式</h3>
+          <p>标签里写入的是一段指令，例如网址、Wi-Fi 配置、电话号码或自动化场景。用户不必手动翻找 App，碰一下即可跳转，相当于把常用功能固化在物理世界里，降低操作门槛。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLE -->
+  <section class="section principle" id="principle" aria-labelledby="principleTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">工作原理</span>
+        <h2 id="principleTitle">碰碰贴怎么用：一次轻碰背后的四个环节</h2>
+        <p>从手机靠近到动作执行，整个过程通常在一秒内完成，用户体验几乎无感。</p>
+      </div>
+      <ol class="flow">
+        <li><b>靠近感应</b><span>手机 NFC 模块进入标签有效范围，建立近场耦合。</span></li>
+        <li><b>读取指令</b><span>系统解析标签记录的数据类型，识别为网页或配置信息。</span></li>
+        <li><b>确认执行</b><span>按系统提示确认，或依据预设直达对应页面与功能。</span></li>
+        <li><b>完成反馈</b><span>页面打开、网络连接或自动化启动，界面给出可见反馈。</span></li>
+      </ol>
+      <div class="grid-2" style="margin-top:2rem">
+        <div>
+          <h3>为什么碰碰贴不需要供电</h3>
+          <p>碰碰贴使用的芯片属于被动式标签，手机靠近时由读卡端提供微弱能量，标签借此把存储的指令回传。这种设计让标签结构极简，寿命长、成本低，也适合大规模贴在公共场所。与蓝牙信标相比，它不需要更换电池；与二维码相比，它省去了对焦与光线依赖，在暗处、雨天或双手不便时更加从容。</p>
+        </div>
+        <div>
+          <h3>兼容性与使用前提</h3>
+          <p>目前主流手机普遍具备 NFC 功能，使用前需在系统设置中开启。部分机型读取后需要用户点击确认，因此碰碰贴更像“一键直达的提醒入口”，而不是跳过所有确认的魔法。在文件传输、支付等敏感场景中，系统仍然保留安全校验，这也正是碰碰贴被广泛接受的原因：便捷，但有边界。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENES with filter -->
+  <section class="section" id="scenes" aria-labelledby="scenesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">应用场景</span>
+        <h2 id="scenesTitle">碰碰贴的八种典型用法</h2>
+        <p>从家庭到门店，从个人日程到公共空间，碰碰贴把“入口”放到了触手可及的地方。点击标签筛选你关心的方向。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="场景筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部场景</button>
+        <button class="chip" data-filter="home" aria-pressed="false">智能家居</button>
+        <button class="chip" data-filter="store" aria-pressed="false">门店营销</button>
+        <button class="chip" data-filter="work" aria-pressed="false">办公效率</button>
+        <button class="chip" data-filter="life" aria-pressed="false">日常生活</button>
+      </div>
+      <div class="scene-grid" id="sceneGrid">
+        <article class="scene-card" data-cat="home">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=70" alt="碰碰贴贴在客厅门口用于一键开启回家灯光场景" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">智能家居</span>
+            <h3>回家模式：门口一碰亮灯</h3>
+            <p>把碰碰贴贴在玄关，写入回家自动化场景。晚上推门后手机轻碰，客厅灯带、空调与背景音乐依次启动，省去在多个 App 之间来回切换。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="home">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=800&q=70" alt="碰碰贴用于床头控制智能音箱播放助眠音乐" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">智能家居</span>
+            <h3>床头模式：碰一下进入睡前</h3>
+            <p>贴在床头柜或台灯底座，触发后自动调暗主灯、开启白噪音并设置闹钟。对不想在黑暗中摸手机的用户来说，这个入口足够直觉。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="store">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=70" alt="咖啡店桌面碰碰贴供顾客碰一下领取会员权益" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">门店营销</span>
+            <h3>桌面入口：碰一下领会员卡</h3>
+            <p>咖啡店、餐饮店把碰碰贴放在桌角，顾客碰一下即可进入点单页或领取新人券。相比反复口头引导，贴纸上的提示更安静也更有秩序。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="store">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="零售门店展台上的碰碰贴用于查看商品详情与评价" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">门店营销</span>
+            <h3>商品讲解：贴纸代替口头介绍</h3>
+            <p>在展台或货架贴上碰碰贴，碰一下打开商品详情、评测视频与库存查询。导购在忙时，顾客也能自助了解参数，减少等待与重复回答。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="work">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="办公室会议桌旁碰碰贴用于快速加入会议与签到" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">办公效率</span>
+            <h3>会议室：碰一下签到与入会</h3>
+            <p>贴在会议室门牌旁，写入会议签到表单或线上会议链接。参会人碰一下即可完成登记，行政不再需要逐个核对，也避免了会议链接在群里被刷屏。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="work">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="工位上的碰碰贴帮助快速提交工单与查看流程文档" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">办公效率</span>
+            <h3>工位助手：把常用系统固定下来</h3>
+            <p>将碰碰贴贴在显示器边框，分别指向工单系统、文档库与报销入口。高频操作从“找菜单”变成“碰一下”，对新人尤其友好，减少了口口相传的培训成本。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="life">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=70" alt="家中冰箱上的碰碰贴用于记录购物清单与食材保质期" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">日常生活</span>
+            <h3>冰箱清单：碰一下补充采购项</h3>
+            <p>贴在冰箱门，碰一下打开共享清单。家人随时补充牛奶、鸡蛋等需要采购的物品，清单实时同步，避免到了超市才想起“好像缺什么”。</p>
+          </div>
+        </article>
+        <article class="scene-card" data-cat="life">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=70" alt="瑜伽垫旁的碰碰贴用于播放练习课程与记录训练时长" loading="lazy" width="800" height="500">
+          </figure>
+          <div class="scene-body">
+            <span class="tag">日常生活</span>
+            <h3>运动角：碰一下开始今日练习</h3>
+            <p>贴在瑜伽垫收纳处或跑步机旁，碰一下打开训练课程并启动计时。对需要建立习惯的人而言，减少一步操作，往往就多了一次坚持。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">该分类下暂无更多场景，试试切换到“全部场景”。</p>
+    </div>
+  </section>
+
+  <!-- HOWTO -->
+  <section class="section howto" id="howto" aria-labelledby="howtoTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">使用指南</span>
+        <h2 id="howtoTitle">碰碰贴怎么设置与选购</h2>
+        <p>从空白标签到可用入口，只需几分钟。下面四个步骤覆盖了大多数新手的实际需求。</p>
+      </div>
+      <div class="grid-2">
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>确认手机支持 NFC</h3>
+              <p>在系统设置中搜索“NFC”并开启。首次使用可先拿一张交通卡或门禁卡靠近手机测试感应位置，多数机型的天线位于手机背面上部。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>选择写入工具</h3>
+              <p>可使用系统自带的快捷指令功能，或安装通用的 NFC 写入工具。写入前先确认标签未被锁定，否则内容无法再次修改。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>写入动作内容</h3>
+              <p>常见类型包括网址、Wi-Fi 连接信息、文本、电话号码和自动化场景。写完后建议立刻测试一次，确认跳转地址与权限设置正确。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>粘贴与标识</h3>
+              <p>选好位置后粘贴，并在贴纸表面标注用途，如“碰一下连 Wi-Fi”。位置要避开金属大面积遮挡，以免影响感应距离。</p>
+            </div>
+          </li>
+        </ol>
+        <aside class="howto-side">
+          <h3>选购碰碰贴的四个要点</h3>
+          <p>市面上的碰碰贴外观相近，实际体验差异主要来自芯片、胶层与封装工艺。</p>
+          <ul>
+            <li>确认芯片型号与可写入容量，按用途选择</li>
+            <li>优先选择可重复擦写、未提前锁定的版本</li>
+            <li>关注背胶耐温耐湿表现，户外使用需防水款</li>
+            <li>批量采购时留意印刷质量与一致性</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT / articles with interactions -->
+  <section class="section" id="insight" aria-labelledby="insightTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">资讯解读</span>
+        <h2 id="insightTitle">关于碰碰贴的观察与点评</h2>
+        <p>围绕碰碰贴的使用体验、产品选择与场景落地，整理了几条值得关注的动态与判断。</p>
+      </div>
+      <ul class="article-list">
+        <li class="article-item">
+          <div class="article-meta"><span>2026-11-18</span><span>产品观察</span></div>
+          <h3><a href="#insight">薄型封装工艺进步，碰碰贴外观开始融入家居设计</a></h3>
+          <p>近一年新出的碰碰贴在厚度与边缘处理上更精细，部分产品支持哑光、木纹与织物质感表面，贴在墙面或家具上不再突兀。对外观敏感的家庭用户来说，标签正在从工具变成软装的一部分。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn" type="button" data-count="126">👍 有用 <span class="num">126</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </li>
+        <li class="article-item">
+          <div class="article-meta"><span>2026-10-30</span><span>场景落地</span></div>
+          <h3><a href="#insight">小型门店用碰碰贴替代纸质引导牌，复购提醒更自然</a></h3>
+          <p>多家社区咖啡与烘焙门店在桌面部署碰碰贴，把会员注册、积分查询与新品介绍集中到一个入口。店员反馈，顾客主动碰触的比例高于预期，尤其是在等餐的碎片时间里。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn" type="button" data-count="98">👍 有用 <span class="num">98</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </li>
+        <li class="article-item">
+          <div class="article-meta"><span>2026-09-12</span><span>使用建议</span></div>
+          <h3><a href="#insight">碰碰贴并非万能：三类场景更适合用二维码</a></h3>
+          <p>如果标签需要贴在金属柜体内部、或使用者手机型号较旧，二维码仍然是更稳妥的选择。理性的做法是让两种入口互补：高频、近距离、追求速度的动作用碰碰贴，远距离与印刷物料上的入口用二维码。</p>
+          <div class="article-actions">
+            <button class="mini-btn like-btn" type="button" data-count="74">👍 有用 <span class="num">74</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于碰碰贴的高频疑问</h2>
+        <p>如果你还在犹豫要不要使用碰碰贴，以下几个问题可能正好对应你的顾虑。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">碰碰贴需要充电或更换电池吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。碰碰贴属于被动式 NFC 标签，本身没有电池，靠手机靠近时提供的电磁场工作。只要标签结构没有损坏，就可以长期反复使用，日常几乎不需要维护。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">所有手机都能使用碰碰贴吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>主流智能手机大多具备 NFC 功能，但需要在系统设置中开启。少数机型可能不支持或需要特定系统版本。使用前建议先用交通卡或门禁卡测试手机的感应位置与灵敏度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">碰碰贴里的内容可以修改吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>取决于标签是否被锁定。可擦写且未锁定的标签可以多次改写内容，适合需要经常调整用途的场景；已锁定的标签只能读取，安全性更高但无法更改。购买时应提前确认版本属性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">碰碰贴会泄露隐私或存在安全风险吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>标签本身只存储指令，不主动采集数据。真正需要注意的是写入内容是否指向可信地址。建议不要把敏感信息直接写入标签，涉及账号与支付的操作应依赖官方应用的安全校验流程。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">贴在金属表面会影响感应吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>会。大面积金属会干扰近场通信的电磁场，导致感应距离缩短甚至无法读取。如果必须贴在金属上，可选择带抗金属层的专用标签，或改用非金属外壳、桌牌等作为载体。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="contact" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">把碰碰贴用到你的空间里</h2>
+          <p>留下邮箱，获取一份包含场景清单、写入步骤与选购建议的入门指南。我们会结合你的空间类型给出参考配置。</p>
+        </div>
+        <form class="cta-form" id="ctaForm">
+          <input type="email" id="ctaEmail" placeholder="请输入邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-accent" type="submit">领取指南</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-dot" aria-hidden="true">碰</span>碰碰贴</a>
+        <p>碰碰贴是面向日常生活的 NFC 智能标签入口，让手机轻碰就能完成连接、跳转与提醒。我们关注它在家居、门店与办公空间中的实际体验，也提供从选品到落地的参考建议。</p>
+        <div class="share-row">
+          <button type="button" class="share-btn" data-share="链接已复制，可分享给朋友">分享本页</button>
+          <button type="button" class="report-btn">内容反馈</button>
+        </div>
+      </div>
+      <div>
+        <h3>了解碰碰贴</h3>
+        <ul class="footer-links">
+          <li><a href="#what">碰碰贴是什么</a></li>
+          <li><a href="#principle">碰碰贴怎么用</a></li>
+          <li><a href="#howto">选购与设置</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>应用方向</h3>
+        <ul class="footer-links">
+          <li><a href="#scenes">智能家居入口</a></li>
+          <li><a href="#scenes">门店营销贴纸</a></li>
+          <li><a href="#scenes">办公效率工具</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容与支持</h3>
+        <ul class="footer-links">
+          <li><a href="#insight">资讯与点评</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">获取入门指南</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 碰碰贴智联 · 专注 NFC 智能标签使用研究</span>
+      <span>本页内容为碰碰贴相关知识整理，具体功能以设备实际情况为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">内容反馈</h3>
+    <p>感谢你帮助我们完善碰碰贴相关内容。你的反馈会用于后续页面更新与场景补充。</p>
+    <div class="modal-tags">
+      <span>内容准确性</span><span>场景建议</span><span>使用疑问</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var navToggle=document.querySelector('.nav-toggle');
+  var mainNav=document.getElementById('mainNav');
+  if(navToggle&&mainNav){
+    navToggle.addEventListener('click',function(){
+      var open=mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+      navToggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+    });
+    mainNav.addEventListener('click',function(e){
+      if(e.target.tagName==='A'&&window.innerWidth<=768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    if(!toast)return;
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* Tap demo */
+  var tapBtn=document.getElementById('tapBtn');
+  var tapStatus=document.getElementById('tapStatus');
+  if(tapBtn&&tapStatus){
+    tapBtn.addEventListener('click',function(){
+      tapStatus.textContent='已识别碰碰贴，正在打开预设页面…';
+      tapBtn.disabled=true;
+      setTimeout(function(){
+        tapStatus.textContent='触发成功：回家场景已启动（模拟）';
+        tapBtn.disabled=false;
+      },900);
+    });
+  }
+
+  /* Scenario filter */
+  var chips=document.querySelectorAll('.chip');
+  var sceneCards=document.querySelectorAll('.scene-card');
+  var emptyHint=document.getElementById('emptyHint');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var filter=chip.getAttribute('data-filter');
+      var visible=0;
+      sceneCards.forEach(function(card){
+        var show=(filter==='all'||card.getAttribute('data-cat')===filter);
+        card.classList.toggle('hidden',!show);
+        if(show)visible++;
+      });
+      if(emptyHint){
+        emptyHint.classList.toggle('show',visible===0);
+      }
+    });
+  });
+
+  /* Like buttons */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var numEl=btn.querySelector('.num');
+      var base=parseInt(btn.getAttribute('data-count'),10);
+      var liked=btn.classList.toggle('liked');
+      var n=liked?base+1:base;
+      if(numEl)numEl.textContent=n;
+      btn.innerHTML='👍 有用 <span class="num">'+n+'</span>';
+      showToast(liked?'已标记为有用':'已取消标记');
+    });
+  });
+
+  /* Save buttons */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已收藏此条内容':'已取消收藏');
+    });
+  });
+
+  /* Copy link */
+  function copyLink(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可分享给朋友');
+      }).catch(function(){
+        showToast('链接已复制，可分享给朋友');
+      });
+    }else{
+      showToast('链接已复制，可分享给朋友');
+    }
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',copyLink);
+  });
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click',copyLink);
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    if(!q||!a)return;
+    q.addEventListener('click',function(){
+      var expanded=q.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if(other!==q){
+          other.setAttribute('aria-expanded','false');
+          var oa=other.parentElement.querySelector('.faq-a');
+          if(oa)oa.style.maxHeight=null;
+        }
+      });
+      if(expanded){
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight=null;
+      }else{
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight=a.scrollHeight+'px';
+      }
+    });
+  });
+
+  /* Report modal */
+  var modalMask=document.getElementById('modalMask');
+  var modalClose=document.getElementById('modalClose');
+  function openModal(){
+    if(modalMask)modalMask.classList.add('show');
+  }
+  function closeModal(){
+    if(modalMask)modalMask.classList.remove('show');
+  }
+  document.querySelectorAll('.report-btn').forEach(function(btn){
+    btn.addEventListener('click',openModal);
+  });
+  if(modalClose)modalClose.addEventListener('click',closeModal);
+  if(modalMask){
+    modalMask.addEventListener('click',function(e){
+      if(e.target===modalMask)closeModal();
+    });
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeModal();
+  });
+
+  /* CTA form */
+  var ctaForm=document.getElementById('ctaForm');
+  if(ctaForm){
+    ctaForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=document.getElementById('ctaEmail');
+      if(email&&email.value.indexOf('@')>-1){
+        showToast('指南已发送，请查收邮箱');
+        email.value='';
+      }else{
+        showToast('请输入有效的邮箱地址');
+        if(email)email.focus();
+      }
+    });
+  }
+
+  /* Back to top */
+  var backTop=document.getElementById('backTop');
+  function onScroll(){
+    if(!backTop)return;
+    if(window.scrollY>520){
+      backTop.classList.add('show');
+    }else{
+      backTop.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  if(backTop){
+    backTop.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
